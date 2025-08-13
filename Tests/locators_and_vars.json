@@ -1,0 +1,14 @@
+{
+    "config": {
+        "google_url": "https://www.ebay.com/",
+        "browser": "chrome",
+        "timeout": 10,
+        "mazda_searh_keyword": "mazda mx-5"
+    },
+    "locators": {
+        "search_input": "//input[@id='gh-ac']",
+        "search_button": "//*[@id='gh-search-btn']",
+        "search_result_header": "//*[@id='mainContent']/div[2]/div/div[1]/div[1]/div[1]/h1",
+        "manual_filter": "//*[@id='x-refine__group_1__0']/ul/li[1]/div/a/div/div/div/span[1]"
+    }
+}

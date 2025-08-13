@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.0.1 (Python 3.12.5 on win32)" generated="2025-08-12T23:57:38.289803" rpa="false" schemaversion="5">
+<suite id="s1" name="Ebay Automation" source="C:\Ahmed_Abdelkareem\luftborn_task\web_automation_task\Tests\ebay_automation.robot">
+<kw name="Load JSON Data" owner="ebay_automation" type="SETUP">
+<kw name="Load Json From File" owner="JSONLibrary">
+<msg time="2025-08-12T23:57:38.729349" level="INFO">${data} = {'config': {'google_url': 'https://www.ebay.com/', 'browser': 'chrome', 'timeout': 10, 'mazda_searh_keyword': 'mazda mx-5'}, 'locators': {'search_input': "//input[@id='gh-ac']", 'search_button': "//*[...</msg>
+<var>${data}</var>
+<arg>${JSON_FILE}</arg>
+<doc>Load JSON from file.</doc>
+<status status="PASS" start="2025-08-12T23:57:38.727343" elapsed="0.002006"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2025-08-12T23:57:38.729349" level="INFO">${JSON_DATA} = {'config': {'google_url': 'https://www.ebay.com/', 'browser': 'chrome', 'timeout': 10, 'mazda_searh_keyword': 'mazda mx-5'}, 'locators': {'search_input': "//input[@id='gh-ac']", 'search_button': "//*[...</msg>
+<arg>${JSON_DATA}</arg>
+<arg>${data}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2025-08-12T23:57:38.729349" elapsed="0.000000"/>
+</kw>
+<doc>this keyword to load data from kson file to use it</doc>
+<status status="PASS" start="2025-08-12T23:57:38.726351" elapsed="0.002998"/>
+</kw>
+<test id="s1-t1" name="Automate Ebay Website" line="15">
+<kw name="Navigate To Ebay Website" owner="ebay_automation">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-08-12T23:57:38.730351" level="INFO">Opening browser 'chrome' to base url 'https://www.ebay.com/'.</msg>
+<msg time="2025-08-12T23:57:45.746763" level="INFO">executable is None
+args is C:\Users\AAbdelkareem\AppData\Local\Programs\Python\Python312\Lib\site-packages\selenium\webdriver\common\windows\selenium-manager.exe --browser chrome --output json
+cwd is None
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+executable is None
+args is C:\Users\AAbdelkareem\.cache\selenium\chromedriver\win64\138.0.7204.183\chromedriver.exe --port=60829
+cwd is None
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn</msg>
+<arg>${JSON_DATA["config"]["google_url"]}</arg>
+<arg>${JSON_DATA["config"]["browser"]}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-08-12T23:57:38.730351" elapsed="7.016412"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-08-12T23:57:47.747969" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-08-12T23:57:45.746763" elapsed="2.001206"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-08-12T23:57:47.748476" elapsed="0.139312"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${JSON_DATA["locators"]["search_input"]}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-08-12T23:57:47.887788" elapsed="0.057667"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-08-12T23:57:48.387908" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="ebay_main_page"&gt;&lt;img src="ebay_main_page" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2025-08-12T23:57:48.387908" level="INFO">C:\Users\AAbdelkareem\AppData\Local\Programs\Python\Python312\Lib\site-packages\selenium\webdriver\remote\webdriver.py:829: UserWarning: name used for saved screenshot does not match file type. It should end with a `.png` extension
+  return self.get_screenshot_as_file(filename)</msg>
+<arg>ebay_main_page</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-08-12T23:57:47.945455" elapsed="0.442453"/>
+</kw>
+<doc>this keyword to open google chroume and navigate to ebay website</doc>
+<status status="PASS" start="2025-08-12T23:57:38.730351" elapsed="9.657557"/>
+</kw>
+<kw name="Search For Car Model And Log Result" owner="ebay_automation">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-08-12T23:57:48.389380" level="INFO">Typing text 'mazda mx-5' into text field '//input[@id='gh-ac']'.</msg>
+<arg>${JSON_DATA["locators"]["search_input"]}</arg>
+<arg>${JSON_DATA["config"]["mazda_searh_keyword"]}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-12T23:57:48.389380" elapsed="0.176465"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-08-12T23:57:48.566843" level="INFO">Clicking button '//*[@id='gh-search-btn']'.</msg>
+<arg>${JSON_DATA["locators"]["search_button"]}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-12T23:57:48.565845" elapsed="3.335017"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2025-08-12T23:57:52.237817" level="INFO">${Result} = 110,000+ results for mazda mx-5</msg>
+<var>${Result}</var>
+<arg>${JSON_DATA["locators"]["search_result_header"]}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-12T23:57:51.902015" elapsed="0.335802"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-08-12T23:57:52.238818" level="INFO">110,000+ results for mazda mx-5</msg>
+<arg>message=${Result}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-08-12T23:57:52.237817" elapsed="0.001001"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-08-12T23:57:52.449090" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="result_after_for_mazda_mx-5"&gt;&lt;img src="result_after_for_mazda_mx-5" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>result_after_for_mazda_mx-5</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-08-12T23:57:52.238818" elapsed="0.210272"/>
+</kw>
+<doc>this keyword to Search For Car Model And Log Result</doc>
+<status status="PASS" start="2025-08-12T23:57:48.389380" elapsed="4.059710"/>
+</kw>
+<kw name="Filter For Manual Cars" owner="ebay_automation">
+<kw name="Scroll Element Into View" owner="SeleniumLibrary">
+<arg>${JSON_DATA["locators"]["manual_filter"]}</arg>
+<doc>Scrolls the element identified by ``locator`` into view.</doc>
+<status status="PASS" start="2025-08-12T23:57:52.451338" elapsed="0.623900"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-08-12T23:57:53.076250" level="INFO">Clicking element '//*[@id='x-refine__group_1__0']/ul/li[1]/div/a/div/div/div/span[1]'.</msg>
+<arg>${JSON_DATA["locators"]["manual_filter"]}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-08-12T23:57:53.075238" elapsed="2.048064"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-08-12T23:57:55.344107" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="main_page_after_filteration"&gt;&lt;img src="main_page_after_filteration" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>main_page_after_filteration</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-08-12T23:57:55.124304" elapsed="0.219803"/>
+</kw>
+<doc>Filter For Manual Cars</doc>
+<status status="PASS" start="2025-08-12T23:57:52.450329" elapsed="2.893778"/>
+</kw>
+<doc>this test case to automate open ebay main page and search for specific word and validata data</doc>
+<status status="PASS" start="2025-08-12T23:57:38.729349" elapsed="16.615893"/>
+</test>
+<doc>Include test case to automate ebay website
+
+@author Ahmed Abdelkareem</doc>
+<status status="PASS" start="2025-08-12T23:57:38.293822" elapsed="17.052432"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat pass="1" fail="0" skip="0" id="s1" name="Ebay Automation">Ebay Automation</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
